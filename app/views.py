@@ -19,3 +19,13 @@ def news_detail(request, id):
         'news': news
     }
     return render(request, "news/news_detail.html", context=context)
+
+
+def home_page(request):
+    news_list = News.objects.filter(status=News.Status.Published)
+
+    context = {
+        'news_list': news_list
+    }
+
+    return render(request, "news/index.html", context=context)
